@@ -1,0 +1,30 @@
+MI AHORRO PERSONAL - HASKELL + HTML + CSS + JAVASCRIPT
+
+1. Extrae TODO el ZIP en una carpeta normal de Windows, no lo abras desde el ZIP.
+2. En Visual Studio Code: Archivo > Abrir carpeta > MiAhorroPersonal.
+3. Terminal > Nueva terminal. Comprueba: ghc --version y cabal --version.
+4. Solo la primera vez, ejecuta: cabal update y luego cabal build mi-ahorro.
+   Alternativamente, abre INSTALAR.bat. Se necesita Internet para descargar
+   dependencias que no esten instaladas. No hace falta Internet durante el uso.
+5. Ejecuta: cabal run mi-ahorro (o INICIAR.bat o Ctrl+Shift+B en VS Code).
+6. Cuando el servidor diga que esta listo, abre http://localhost:3000 en Chrome.
+   Deja la terminal abierta. No uses Live Server ni abras index.html directamente.
+7. Para terminar, presiona Ctrl+C en la terminal.
+
+PRUEBA: establece 10000 pesos de meta y registra 200, 100 y 50 pesos.
+Esperado: 350 ahorrados, 9650 restantes, 3.5% de progreso.
+Para ejecutar pruebas unitarias: cabal test.
+
+ARCHIVOS:
+Haskell/Main.hs: servidor local Scotty, API JSON y almacenamiento.
+Haskell/Ahorro.hs: funciones puras, tipos, calculos y validaciones.
+web/index.html: interfaz; web/estilos.css: diseno; web/app.js: conexion API.
+datos.json: registros persistentes, dinero en centavos enteros. No lo borres.
+mi-ahorro.cabal y cabal.project: dependencias y configuracion.
+
+La aplicacion escucha solo en la interfaz de bucle local (127.0.0.1).
+No requiere IP publica, XAMPP, base de datos externa, alojamiento ni fuentes web.
+No importa automaticamente datos antiguos de localStorage. Este ZIP inicia vacio.
+Si el puerto 3000 ya esta ocupado, cierra el proceso que lo este usando.
+Si datos.json es invalido, el servidor se detiene sin sobrescribirlo.
+Conserva una copia del archivo datos.json si tus ahorros son importantes.

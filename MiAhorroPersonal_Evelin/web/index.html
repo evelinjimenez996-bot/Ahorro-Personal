@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Ahorro Personal</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f9e9f5, #e9e6ff, #fff3d9);
+    min-height: 100vh;
+    padding: 30px 15px;
+    color: #443650;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #8956a8;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+header p {
+    color: #82748c;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.card {
+    background: rgba(255,255,255,0.94);
+    padding: 25px;
+    border-radius: 20px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 20px rgba(115, 76, 130, 0.09);
+}
+
+h2 {
+    color: #8956a8;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 7px;
+    color: #62516d;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e4d7eb;
+    border-radius: 11px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fdfaff;
+    color: #443650;
+    margin-bottom: 15px;
+}
+
+input:focus, textarea:focus {
+    border-color: #b887d1;
+    box-shadow: 0 0 0 3px #f4e9fa;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+button {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #a66ac2, #8052a7);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: 0.92;
+}
+
+.btn-yellow {
+    background: #e8b94f;
+    color: #493817;
+}
+
+.btn-delete {
+    background: #f7e7ed;
+    color: #b34f70;
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.stat {
+    padding: 20px;
+    border-radius: 16px;
+    background: #f7effb;
+    text-align: center;
+}
+
+.stat:nth-child(2) {
+    background: #fff6df;
+}
+
+.stat:nth-child(3) {
+    background: #edf5f0;
+}
+
+.stat p {
+    font-size: 12px;
+    color: #786b81;
+    margin-bottom: 8px;
+}
+
+.stat h3 {
+    font-size: 23px;
+    color: #8956a8;
+}
+
+.stat:nth-child(2) h3 {
+    color: #bd9036;
+}
+
+.stat:nth-child(3) h3 {
+    color: #568b6c;
+}
+
+.progress-container {
+    background: #eee6f1;
+    height: 15px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0 10px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #bd83d1, #8961b1);
+    border-radius: 20px;
+    transition: width 0.5s;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #81728b;
+}
+
+.motivation {
+    background: linear-gradient(135deg, #f9effc, #fff7e4);
+    border-left: 5px solid #c08bce;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.motivation h3 {
+    font-size: 15px;
+    color: #8956a8;
+    margin-bottom: 5px;
+}
+
+.motivation p {
+    font-size: 13px;
+    color: #786b81;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th {
+    background: #f6eef9;
+    color: #80569b;
+    padding: 13px 10px;
+    text-align: left;
+}
+
+td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #f0eaf2;
+}
+
+.empty {
+    text-align: center;
+    color: #a195aa;
+    padding: 25px;
+}
+
+.small-info {
+    font-size: 12px;
+    color: #94859e;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+.estimate {
+    margin-top: 15px;
+    padding: 14px;
+    background: #f4effb;
+    border-radius: 12px;
+    font-size: 13px;
+    color: #725587;
+}
+
+@media(max-width: 650px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 570px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>Mi Ahorro Personal</h1>
+    <p>Pequeños esfuerzos de hoy, grandes logros mañana.</p>
+</header>
+
+<!-- META DE AHORRO -->
+<div class="card">
+    <h2>Mi meta de ahorro</h2>
+
+    <label>¿Cuánto dinero deseas ahorrar en total?</label>
+    <input type="number" id="meta" min="0.01" step="0.01"
+    placeholder="Ejemplo: 10000">
+
+    <button onclick="guardarMeta()">Establecer mi meta</button>
+
+    <p class="small-info">
+        Tú decides cuánto quieres ahorrar. No existe una cantidad semanal obligatoria.
+    </p>
+</div>
+
+<!-- RESUMEN -->
+<div class="card">
+    <h2>Resumen de mi ahorro</h2>
+
+    <div class="stats">
+        <div class="stat">
+            <p>Mi meta</p>
+            <h3 id="totalMeta">$0.00</h3>
+        </div>
+
+        <div class="stat">
+            <p>Dinero ahorrado</p>
+            <h3 id="totalAhorrado">$0.00</h3>
+        </div>
+
+        <div class="stat">
+            <p>Dinero restante</p>
+            <h3 id="restante">$0.00</h3>
+        </div>
+    </div>
+
+    <label>Progreso de mi objetivo</label>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="barra"></div>
+    </div>
+
+    <div class="progress-info">
+        <span id="porcentaje">0% completado</span>
+        <span id="registros">0 aportaciones</span>
+    </div>
+
+    <div class="estimate" id="estimacion">
+        Registra tus primeros ahorros para conocer el tiempo aproximado que te falta.
+    </div>
+
+    <div class="motivation">
+        <h3>Un mensaje para ti</h3>
+        <p id="mensaje">
+            Todo gran objetivo comienza con una pequeña decisión. ¡Empieza hoy!
+        </p>
+    </div>
+</div>
+
+<!-- REGISTRO -->
+<div class="card">
+    <h2>Registrar un nuevo ahorro</h2>
+
+    <label>¿Cuánto dinero pudiste ahorrar?</label>
+    <input type="number" id="cantidad" min="0.01" step="0.01"
+    placeholder="Escribe la cantidad que deseas ahorrar">
+
+    <label>Fecha del ahorro</label>
+    <input type="date" id="fecha">
+
+    <label>Motivo de este ahorro</label>
+    <textarea id="motivo"
+    placeholder="Ejemplo: Guardé este dinero porque gasté menos en comida esta semana."></textarea>
+
+    <button onclick="registrarAhorro()">Guardar mi ahorro</button>
+
+    <p class="small-info">
+        Puedes registrar diferentes cantidades cada semana. Ahorra de acuerdo con tus posibilidades.
+    </p>
+</div>
+
+<!-- HISTORIAL -->
+<div class="card">
+    <h2>Historial de mis ahorros</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Cantidad</th>
+                    <th>Motivo</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+
+            <tbody id="historial">
+                <tr>
+                    <td colspan="4" class="empty">
+                        Todavía no tienes ahorros registrados.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</div>
+
+<script>
+
+// Recuperar información guardada
+let meta = Number(localStorage.getItem("metaAhorro")) || 0;
+
+let ahorros = JSON.parse(
+    localStorage.getItem("historialAhorro") || "[]"
+);
+
+// Fecha actual
+document.getElementById("fecha").value =
+    new Date().toLocaleDateString("en-CA");
+
+// Formato de moneda
+function moneda(cantidad) {
+    return cantidad.toLocaleString("es-MX", {
+        style: "currency",
+        currency: "MXN"
+    });
+}
+
+// Guardar meta
+function guardarMeta() {
+    let nuevaMeta = parseFloat(
+        document.getElementById("meta").value
+    );
+
+    if (!nuevaMeta || nuevaMeta <= 0) {
+        alert("Ingresa una meta de ahorro válida.");
+        return;
+    }
+
+    meta = nuevaMeta;
+
+    localStorage.setItem("metaAhorro", meta);
+
+    actualizar();
+    alert("¡Tu meta de ahorro ha sido guardada!");
+}
+
+// Registrar ahorro
+function registrarAhorro() {
+
+    let cantidad = parseFloat(
+        document.getElementById("cantidad").value
+    );
+
+    let fecha = document.getElementById("fecha").value;
+
+    let motivo = document.getElementById("motivo").value.trim();
+
+    if (!cantidad || cantidad <= 0) {
+        alert("Ingresa una cantidad válida.");
+        return;
+    }
+
+    if (!meta) {
+        alert("Primero debes establecer tu meta de ahorro.");
+        return;
+    }
+
+    if (!fecha) {
+        alert("Selecciona la fecha del ahorro.");
+        return;
+    }
+
+    if (!motivo) {
+        alert("Escribe el motivo de tu ahorro.");
+        return;
+    }
+
+    ahorros.push({
+        id: Date.now(),
+        cantidad: cantidad,
+        fecha: fecha,
+        motivo: motivo
+    });
+
+    localStorage.setItem(
+        "historialAhorro",
+        JSON.stringify(ahorros)
+    );
+
+    document.getElementById("cantidad").value = "";
+    document.getElementById("motivo").value = "";
+
+    actualizar();
+
+    alert("¡Tu ahorro se registró correctamente!");
+}
+
+// Eliminar registro
+function eliminarAhorro(id) {
+
+    if (!confirm("¿Deseas eliminar este registro?")) return;
+
+    ahorros = ahorros.filter(a => a.id !== id);
+
+    localStorage.setItem(
+        "historialAhorro",
+        JSON.stringify(ahorros)
+    );
+
+    actualizar();
+}
+
+// Actualizar toda la información
+function actualizar() {
+
+    let total = ahorros.reduce(
+        (suma, ahorro) => suma + ahorro.cantidad, 0
+    );
+
+    let falta = Math.max(meta - total, 0);
+
+    let porcentaje = meta > 0
+        ? Math.min((total / meta) * 100, 100)
+        : 0;
+
+    document.getElementById("totalMeta").textContent =
+        moneda(meta);
+
+    document.getElementById("totalAhorrado").textContent =
+        moneda(total);
+
+    document.getElementById("restante").textContent =
+        moneda(falta);
+
+    document.getElementById("barra").style.width =
+        porcentaje + "%";
+
+    document.getElementById("porcentaje").textContent =
+        porcentaje.toFixed(1) + "% completado";
+
+    document.getElementById("registros").textContent =
+        ahorros.length + (ahorros.length === 1
+        ? " aportación" : " aportaciones");
+
+    // Calcular semanas aproximadas
+    calcularSemanas(total, falta);
+
+    // Mensaje motivacional
+    if (!meta) {
+        document.getElementById("mensaje").textContent =
+            "Todo gran objetivo comienza con una pequeña decisión. ¡Empieza hoy!";
+    }
+    else if (total >= meta) {
+        document.getElementById("mensaje").textContent =
+            "¡Felicidades! Has alcanzado tu meta de ahorro. Tu esfuerzo ha dado resultados.";
+    }
+    else if (porcentaje >= 75) {
+        document.getElementById("mensaje").textContent =
+            "¡Estás muy cerca! No te rindas, cada aportación te acerca a tu objetivo.";
+    }
+    else if (porcentaje >= 40) {
+        document.getElementById("mensaje").textContent =
+            "Vas por muy buen camino. La constancia es más importante que la cantidad.";
+    }
+    else if (total > 0) {
+        document.getElementById("mensaje").textContent =
+            "Cada peso cuenta. Sigue ahorrando a tu propio ritmo y confía en tu progreso.";
+    }
+    else {
+        document.getElementById("mensaje").textContent =
+            "El mejor momento para comenzar es hoy. ¡Tú puedes lograrlo!";
+    }
+
+    // Mostrar historial
+    let tabla = document.getElementById("historial");
+
+    if (ahorros.length === 0) {
+        tabla.innerHTML = `
+            <tr>
+                <td colspan="4" class="empty">
+                    Todavía no tienes ahorros registrados.
+                </td>
+            </tr>`;
+    } else {
+
+        let ordenados = [...ahorros].sort(
+            (a, b) => b.fecha.localeCompare(a.fecha)
+        );
+
+        tabla.innerHTML = ordenados.map(a => `
+            <tr>
+                <td>${a.fecha}</td>
+                <td><strong>${moneda(a.cantidad)}</strong></td>
+                <td>${escaparHTML(a.motivo)}</td>
+                <td>
+                    <button class="btn-delete"
+                    onclick="eliminarAhorro(${a.id})">
+                    Eliminar
+                    </button>
+                </td>
+            </tr>
+        `).join("");
+    }
+}
+
+// Estimar las semanas restantes según el promedio real
+function calcularSemanas(total, falta) {
+
+    let elemento = document.getElementById("estimacion");
+
+    if (total <= 0 || ahorros.length === 0) {
+        elemento.textContent =
+            "Registra tus primeros ahorros para conocer el tiempo aproximado que te falta.";
+        return;
+    }
+
+    if (falta <= 0) {
+        elemento.textContent =
+            "¡Meta alcanzada! Ya conseguiste tu objetivo de ahorro.";
+        return;
+    }
+
+    let fechas = ahorros.map(a => new Date(a.fecha + "T12:00:00"));
+
+    let primeraFecha = new Date(
+        Math.min(...fechas.map(f => f.getTime()))
+    );
+
+    let hoy = new Date();
+    hoy.setHours(12, 0, 0, 0);
+
+    let dias = Math.max(
+        1,
+        Math.ceil((hoy - primeraFecha) / (1000 * 60 * 60 * 24))
+    );
+
+    let semanasTranscurridas = Math.max(
+        1,
+        Math.ceil((dias + 1) / 7)
+    );
+
+    let promedioSemanal = total / semanasTranscurridas;
+
+    let semanasRestantes = Math.ceil(
+        falta / promedioSemanal
+    );
+
+    elemento.innerHTML = `
+        <strong>Estimación de tu objetivo</strong><br><br>
+        Promedio de ahorro semanal: ${moneda(promedioSemanal)}<br>
+        Semanas aproximadas restantes: ${semanasRestantes}<br><br>
+        <small>Este cálculo es orientativo y se basa en tu promedio de ahorro registrado. No representa una cantidad semanal obligatoria.</small>
+    `;
+}
+
+// Evitar insertar HTML desde los motivos escritos
+function escaparHTML(texto) {
+    return texto.replace(/[&<>"']/g, caracter => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[caracter]);
+}
+
+// Cargar meta guardada
+document.getElementById("meta").value = meta || "";
+
+actualizar();
+
+</script>
+
+</body>
+</html>
